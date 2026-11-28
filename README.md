@@ -8,6 +8,10 @@
 
 A modular **React Super-App** built as a B.Sc. Computer Science (Year 2) engineering sandbox to practice **real-world software architecture**, **scalable modularity**, **OOP principles**, and **zero-hardcoding conventions** (with Byte supervising from the corner).
 
+[![Live Demo](https://shields.io🚀_Live_Demo-Play_Now-10b981?style=for-the-badge)](https://sergey2334.github.io/Hello_World_Wide_Web/)
+[![Live Demo](https://shields.io🕹️_PLAY_LIVE-99%25_Bug_Free_Probably-aa3bff?style=for-the-badge&labelColor=1e2029)](https://sergey2334.github.io/Hello_World_Wide_Web/)
+
+
 </div>
 
 ---
