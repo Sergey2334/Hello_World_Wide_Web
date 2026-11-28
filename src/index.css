@@ -20,6 +20,13 @@
   --accent-border: rgba(192, 132, 252, 0.45);
   --accent-glow: 0 0 26px rgba(170, 59, 255, 0.3);
 
+  --danger: #ef4444;
+  --danger-bright: #f87171;
+  --danger-bg: rgba(239, 68, 68, 0.14);
+  --danger-border: rgba(248, 113, 113, 0.45);
+  --danger-glow: 0 0 22px rgba(239, 68, 68, 0.28);
+
+
   --dot-color: rgba(255, 255, 255, 0.065);
   --orb-1: rgba(170, 59, 255, 0.18);
   --orb-2: rgba(99, 102, 241, 0.16);
@@ -63,6 +70,13 @@
   --accent-bg: linear-gradient(135deg, rgba(65, 209, 255, 0.22), rgba(189, 52, 254, 0.22));
   --accent-border: rgba(124, 58, 237, 0.5);
   --accent-glow: 0 8px 25px rgba(124, 58, 237, 0.28);
+
+  --danger: #dc2626;
+  --danger-bright: #b91c1c;
+  --danger-bg: rgba(220, 38, 38, 0.12);
+  --danger-border: rgba(220, 38, 38, 0.42);
+  --danger-glow: 0 6px 20px rgba(220, 38, 38, 0.22);
+
 
   /* Vivid Vite Aurora Orbs (Cyan + Purple + Warm Gold) */
   --dot-color: rgba(30, 27, 75, 0.14);
@@ -203,6 +217,30 @@ code {
   border-color: var(--accent-border);
   background: var(--accent-bg);
   color: var(--accent-bright);
+}
+
+.btn-danger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-elevated);
+  color: var(--text-h);
+  font-weight: 500;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-danger:hover {
+  border-color: var(--danger-border);
+  background: var(--danger-bg);
+  color: var(--danger-bright);
+  box-shadow: var(--danger-glow);
+  transform: translateY(-1px);
 }
 
 .input-field {

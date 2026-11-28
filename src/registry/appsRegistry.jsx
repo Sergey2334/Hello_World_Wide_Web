@@ -1,5 +1,5 @@
 import { lazy } from 'react';
-import { Home, CheckSquare, Zap, Sparkles } from 'lucide-react';
+import { Home, CheckSquare, Zap, Sparkles, TicTacToe } from 'lucide-react';
 
 export const APPS_REGISTRY = [
     {
@@ -19,6 +19,12 @@ export const APPS_REGISTRY = [
         title: 'Reflex Lab',
         icon: Zap,
         component: lazy(() => import('../apps/reflex-lab/index.jsx')),
+    },
+    {
+        id:'tic-tac-toe',
+        title:'Tic Tac Toe',
+        icon: TicTacToe,
+        component: lazy(() => import('../apps/tic-tac-toe/index.jsx')),
     },
     {
         id: 'vite-default',

@@ -1,0 +1,189 @@
+.ttt-container {
+    width: 100%;
+    max-width: 440px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.ttt-header {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+/* Mode & Difficulty Selector Bar */
+.ttt-controls-bar {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+}
+
+.ttt-pill-group {
+    display: inline-flex;
+    padding: 4px;
+    border-radius: var(--radius-md);
+    background: var(--surface-elevated);
+    border: 1px solid var(--border);
+    gap: 4px;
+}
+
+.ttt-pill-btn {
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.ttt-pill-btn:hover {
+    color: var(--text-h);
+}
+
+.ttt-pill-btn--active {
+    background: var(--accent-bg);
+    border-color: var(--accent-border);
+    color: var(--accent-bright);
+    font-weight: 600;
+}
+
+/* Compact X | O Turn Indicator */
+.ttt-turn-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: var(--surface-elevated);
+    border: 1px solid var(--border);
+}
+
+.ttt-turn-symbol {
+    display: inline-block;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text);
+    opacity: 0.4;
+    transform: scale(0.95);
+    transition: transform 0.22s ease-out, opacity 0.22s ease-out, color 0.22s ease-out, text-shadow 0.22s ease-out;
+}
+
+/* Active Player X Glow */
+.ttt-turn-symbol--active.ttt-turn-symbol--x {
+    opacity: 1;
+    transform: scale(1.18);
+    color: var(--accent-bright);
+    text-shadow: 0 0 12px var(--accent), 0 0 22px var(--accent-bright);
+}
+
+/* Active Player O Glow */
+.ttt-turn-symbol--active.ttt-turn-symbol--o {
+    opacity: 1;
+    transform: scale(1.18);
+    color: #38bdf8;
+    text-shadow: 0 0 12px rgba(56, 189, 248, 0.85), 0 0 22px rgba(56, 189, 248, 0.5);
+}
+
+.ttt-scoreboard {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.ttt-score-card {
+    padding: 10px 8px;
+    border-radius: var(--radius-md);
+    background: var(--surface-elevated);
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ttt-score-card--active {
+    border-color: var(--accent-border);
+    background: var(--accent-bg);
+    box-shadow: var(--accent-glow);
+}
+
+.ttt-score-label {
+    font-size: 12px;
+    color: var(--text);
+    font-weight: 500;
+}
+
+.ttt-score-value {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text-h);
+}
+
+/* Dynamic N x N Grid driven by --grid-size from JS! */
+.ttt-board {
+    width: 100%;
+    display: grid;
+    gap: 10px;
+}
+
+.ttt-cell {
+    aspect-ratio: 1 / 1;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: clamp(2rem, 8vw, 3.25rem);
+    font-weight: 700;
+    border-radius: var(--radius-md);
+    border: 1.5px solid var(--border);
+    background: var(--surface-elevated);
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.ttt-cell:disabled {
+    cursor: default;
+}
+
+.ttt-cell--x {
+    color: var(--accent-bright);
+}
+
+.ttt-cell--o {
+    color: #38bdf8;
+}
+
+.ttt-cell--winner {
+    border: 2px solid var(--accent-bright);
+    background: var(--accent-bg);
+    box-shadow: var(--accent-glow);
+}
+
+.ttt-actions {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+@media (max-width: 480px) {
+    .ttt-container {
+        gap: 14px;
+    }
+
+    .ttt-board,
+    .ttt-scoreboard {
+        gap: 8px;
+    }
+}
