@@ -254,3 +254,71 @@ code {
 ::-webkit-scrollbar-thumb:hover {
   background: var(--accent-bright);
 }
+
+/* =========================================
+   5. RESPONSIVE MOBILE ADAPTATIONS (< 640px)
+   ========================================= */
+@media (max-width: 640px) {
+  #root {
+    padding: 12px 10px 24px;
+    gap: 14px;
+  }
+
+  /* Compact typography on small screens */
+  h1 {
+    font-size: 1.5rem;
+  }
+
+  h2 {
+    font-size: 1.2rem;
+  }
+
+  /* Tighten main card padding so content gets maximum width */
+  main {
+    padding: 16px 14px !important;
+    border-radius: var(--radius-md) !important;
+  }
+
+  /* 2-Row Wrap Layout for TopSwitcherBar on Mobile */
+  header nav {
+    width: 100%;
+    flex-wrap: wrap !important;
+    justify-content: space-between !important;
+    padding: 10px !important;
+    gap: 8px !important;
+    border-radius: var(--radius-md) !important;
+    overflow-x: visible !important;
+  }
+
+  /* Hide the desktop vertical divider on mobile */
+  header nav > div:first-of-type {
+    display: none !important;
+  }
+
+  /* Pin Theme Toggle to the top-right row */
+  header nav > div:last-of-type {
+    order: -1;
+    width: 100%;
+    flex-direction: row !important;
+    justify-content: flex-end !important;
+    padding-bottom: 6px !important;
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* Make App Tiles form a clean, equal-width wrapping grid */
+  header nav > button {
+    flex: 1 1 calc(33.33% - 8px); /* 3 tabs per row on mobile! */
+    min-width: 84px !important;
+    padding: 10px 8px !important;
+  }
+
+  /* Prevent inputs from triggering iOS auto-zoom (requires >= 16px font-size) */
+  .input-field {
+    font-size: 16px;
+    padding: 10px 12px;
+  }
+
+  .btn-primary {
+    padding: 10px 14px;
+  }
+}
