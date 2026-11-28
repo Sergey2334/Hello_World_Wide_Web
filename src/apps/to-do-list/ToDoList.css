@@ -1,0 +1,292 @@
+/* =========================================
+   SCOPED STYLES FOR TO-DO LIST MINI-APP
+   ========================================= */
+
+.todo-container {
+    max-width: 540px;
+    width: 100%;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* =========================================
+   1. HEADER & STATS PILL
+   ========================================= */
+.todo-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 4px;
+}
+
+.todo-title-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.todo-title-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.todo-title {
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    background: linear-gradient(135deg, var(--text-h) 35%, var(--accent-bright) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.todo-badge {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--accent-bg);
+    color: var(--accent-bright);
+    border: 1px solid var(--accent-border);
+}
+
+.todo-subtitle {
+    font-size: 13px;
+    color: var(--text);
+}
+
+.todo-stats-pill {
+    position: relative;
+    overflow: hidden;
+    /* Fixes Safari/Chrome rounded-corner clipping bugs with transformed/animated children */
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: var(--surface-elevated);
+    border: 1px solid var(--border);
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--text);
+    flex-shrink: 0;
+}
+
+.todo-progress-fill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 0;
+    background: var(--accent-bg);
+    border-right: 1px solid var(--accent-border);
+    pointer-events: none;
+    transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Hide the glowing leading line at 0% and 100% so edges stay flush */
+.todo-progress-fill[style*="width: 0%"],
+.todo-progress-fill[style*="width: 100%"] {
+    border-right-color: transparent;
+}
+
+.todo-stats-text {
+    position: relative;
+    z-index: 1;
+}
+
+/* Visually hidden but kept for screen readers */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* =========================================
+   2. INPUT ROW
+   ========================================= */
+.todo-input-row {
+    display: flex;
+    gap: 10px;
+}
+
+/* =========================================
+   3. TASK LIST & DRAGGABLE ITEMS
+   ========================================= */
+.todo-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.todo-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: var(--radius-md);
+    background: var(--surface-elevated);
+    border: 1px solid var(--border);
+    user-select: none;
+    /* Keep transform out of CSS transitions so Framer Motion stays 60fps smooth */
+    transition: border-color 0.2s ease;
+}
+
+.todo-item:hover {
+    border-color: var(--border-highlight);
+}
+
+.todo-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    min-width: 0;
+}
+
+/* Drag Grip Handle */
+.todo-drag-handle {
+    color: var(--text);
+    opacity: 0.45;
+    flex-shrink: 0;
+    cursor: grab;
+    touch-action: none;
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 2px;
+    transition: opacity 0.15s ease, color 0.15s ease;
+}
+
+.todo-drag-handle:hover {
+    opacity: 1;
+    color: var(--accent-bright);
+}
+
+.todo-drag-handle:active {
+    cursor: grabbing;
+}
+
+/* Circular Complete Button */
+.todo-check-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 1.5px solid var(--border);
+    background: var(--input-bg);
+    color: transparent;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.2s ease;
+}
+
+.todo-check-btn:hover {
+    border-color: var(--accent-bright);
+    color: var(--accent-bright);
+}
+
+.todo-check-btn.completed {
+    background: var(--accent);
+    border-color: var(--accent-bright);
+    color: #ffffff;
+    box-shadow: 0 0 12px rgba(170, 59, 255, 0.35);
+}
+
+/* Task Text */
+.todo-text {
+    color: var(--text-h);
+    font-size: 15px;
+    word-break: break-word;
+    transition: opacity 0.2s ease;
+}
+
+.todo-text.completed {
+    text-decoration: line-through;
+    opacity: 0.45;
+}
+
+/* =========================================
+   4. 3-DOT TRIGGER & FLOATING POPOVER MENU
+   ========================================= */
+.todo-dots-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--text);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.15s ease;
+}
+
+.todo-dots-btn:hover,
+.todo-dots-btn.active {
+    background: var(--accent-bg);
+    border-color: var(--accent-border);
+    color: var(--accent-bright);
+}
+
+.todo-popover {
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 10px;
+    z-index: 50;
+    min-width: 135px;
+    padding: 6px;
+    border-radius: var(--radius-md);
+    background: var(--surface-solid);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(12px);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.todo-popover-item {
+    width: 100%;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text-h);
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+.todo-popover-item:hover {
+    background: var(--accent-bg);
+    color: var(--accent-bright);
+}
+
+.todo-popover-item.danger:hover {
+    background: rgba(239, 68, 68, 0.15);
+    color: #f87171;
+}

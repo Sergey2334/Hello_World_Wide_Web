@@ -1,0 +1,1 @@
+export { WelcomeHub as default } from './WelcomeHub.jsx';

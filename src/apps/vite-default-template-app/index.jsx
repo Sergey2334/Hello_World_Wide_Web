@@ -1,0 +1,1 @@
+export { ViteDefault as default } from "./ViteDefault.jsx"
