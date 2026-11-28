@@ -1,4 +1,5 @@
 import { TopSwitcherBar } from './TopSwitcherBar.jsx';
+import { ByteCornerOverlay } from './ByteCornerOverlay.jsx';
 
 export function ArcadeShell({ apps, activeAppId, onSelectApp, theme, onToggleTheme, children }) {
     return (
@@ -35,6 +36,7 @@ export function ArcadeShell({ apps, activeAppId, onSelectApp, theme, onToggleThe
             >
                 {children}
             </main>
+            <ByteCornerOverlay />
         </div>
     );
 }

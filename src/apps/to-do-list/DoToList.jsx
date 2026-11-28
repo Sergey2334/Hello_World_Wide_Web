@@ -1,8 +1,10 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect , useRef} from "react";
 import { Plus } from "lucide-react";
 import { Reorder } from "framer-motion";
 import { TodoItem } from "./components/TodoItem";
 import "./TodoList.css";
+import { useCelebration } from "../../shared/context/CelebrationContext";
+import { getRandomCompletionMessage } from "./config/todoConfig";
 
 const INITIAL_TASKS = [
     { id: crypto.randomUUID(), text: "Dont Fall Asleep", completed: false },
@@ -62,6 +64,23 @@ export function DoToList() {
     const completedCount = tasks.filter(task => task.completed).length;
     const totalCount = tasks.length;
     const progressPercent = totalCount > 0 ? (completedCount / totalCount) * 100 : 0;
+
+    const { celebrate } = useCelebration();
+    const prevCompletedRef = useRef(completedCount);
+
+    useEffect(() => {
+        const justFinishedAll =
+            totalCount > 0 &&
+            completedCount === totalCount &&
+            completedCount > prevCompletedRef.current;
+
+        if (justFinishedAll) {
+            celebrate(getRandomCompletionMessage());
+        }
+
+        prevCompletedRef.current = completedCount;
+    }, [completedCount, totalCount, celebrate]);
+
 
     const todayLabel = new Date().toLocaleDateString("en-US", {
         weekday: "long",

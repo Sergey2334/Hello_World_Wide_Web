@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Sparkles, Rocket, Code2 } from 'lucide-react';
-import { CuteCreature } from './components/CuteCreature';
+import { CuteCreature } from '../../shared/ui/CuteCreature.jsx';
 
 const GREETINGS = [
     'Beep boop! Welcome back, Architect! 👋',

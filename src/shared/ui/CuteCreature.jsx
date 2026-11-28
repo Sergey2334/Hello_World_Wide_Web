@@ -1,11 +1,13 @@
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 
-export function CuteCreature({ onPet }) {
+export function CuteCreature({ onPet, forceHappy = false }) {
     const [eyeOffset, setEyeOffset] = useState({ x: 0, y: 0 });
     const [isHappy, setIsHappy] = useState(false);
 
-    // Track mouse movement across the screen so Byte's eyes follow your cursor!
+    // Combine click-happiness with external celebration happiness!
+    const happy = isHappy || forceHappy;
+
     useEffect(() => {
         const handleMouseMove = (e) => {
             const centerX = window.innerWidth / 2;
@@ -31,12 +33,12 @@ export function CuteCreature({ onPet }) {
             whileHover={{ scale: 1.08, rotate: [0, -3, 3, 0] }}
             whileTap={{ scale: 0.92 }}
             animate={
-                isHappy
+                happy
                     ? { y: [0, -18, 0, -10, 0], rotate: [0, -6, 6, 0] }
                     : { y: [0, -8, 0] }
             }
             transition={
-                isHappy
+                happy
                     ? { duration: 0.6, ease: 'easeOut' }
                     : { repeat: Infinity, duration: 3.2, ease: 'easeInOut' }
             }
@@ -59,7 +61,7 @@ export function CuteCreature({ onPet }) {
                     inset: '10px',
                     borderRadius: '50%',
                     background: 'radial-gradient(circle, var(--accent) 0%, transparent 72%)',
-                    opacity: isHappy ? 0.55 : 0.3,
+                    opacity: happy ? 0.55 : 0.3,
                     filter: 'blur(14px)',
                     transition: 'opacity 0.3s ease',
                 }}
@@ -81,7 +83,7 @@ export function CuteCreature({ onPet }) {
                     cx="65"
                     cy="10"
                     r="6"
-                    fill={isHappy ? '#34d399' : 'var(--accent-bright)'}
+                    fill={happy ? '#34d399' : 'var(--accent-bright)'}
                     animate={{ scale: [1, 1.3, 1] }}
                     transition={{ repeat: Infinity, duration: 1.8 }}
                 />
@@ -115,12 +117,12 @@ export function CuteCreature({ onPet }) {
                 />
 
                 {/* Rosy Cheeks */}
-                <ellipse cx="42" cy="73" rx="5" ry="3" fill="#f472b6" opacity={isHappy ? 0.9 : 0.45} />
-                <ellipse cx="88" cy="73" rx="5" ry="3" fill="#f472b6" opacity={isHappy ? 0.9 : 0.45} />
+                <ellipse cx="42" cy="73" rx="5" ry="3" fill="#f472b6" opacity={happy ? 0.9 : 0.45} />
+                <ellipse cx="88" cy="73" rx="5" ry="3" fill="#f472b6" opacity={happy ? 0.9 : 0.45} />
 
                 {/* Cursor-Tracking Eyes */}
                 <g transform={`translate(${eyeOffset.x}, ${eyeOffset.y})`}>
-                    {isHappy ? (
+                    {happy ? (
                         <>
                             {/* Happy Curved Eyes (^ ^) */}
                             <path
@@ -152,7 +154,7 @@ export function CuteCreature({ onPet }) {
 
                 {/* Cute Smile */}
                 <path
-                    d={isHappy ? 'M58 72 Q65 81 72 72' : 'M60 72 Q65 76 70 72'}
+                    d={happy ? 'M58 72 Q65 81 72 72' : 'M60 72 Q65 76 70 72'}
                     stroke="#ffffff"
                     strokeWidth="2.8"
                     strokeLinecap="round"
