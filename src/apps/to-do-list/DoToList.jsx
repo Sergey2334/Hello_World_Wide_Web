@@ -2,7 +2,7 @@ import { useState, useEffect , useRef} from "react";
 import { Plus } from "lucide-react";
 import { Reorder } from "framer-motion";
 import { TodoItem } from "./components/TodoItem";
-import "./TodoList.css";
+import "./ToDoList.css";
 import { useCelebration } from "../../shared/context/CelebrationContext";
 import { getRandomCompletionMessage } from "./config/todoConfig";
 
