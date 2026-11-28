@@ -7,7 +7,7 @@ import { AppLoader } from './shared/ui/AppLoader';
 import { CelebrationProvider } from './shared/context/CelebrationContext';
 
 export default function App() {
-    const [activeAppId, setActiveAppId] = useState(APPS_REGISTRY[3].id);
+    const [activeAppId, setActiveAppId] = useState(APPS_REGISTRY[0].id);
     const { theme, toggleTheme } = useTheme();
 
     const currentApp = APPS_REGISTRY.find((app) => app.id === activeAppId);

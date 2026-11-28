@@ -66,7 +66,7 @@ export function WelcomeHub() {
                 </h1>
                 <p style={{ fontSize: '16px', color: 'var(--text)' }}>
                     Meet <strong>Byte</strong>, your workspace companion. Pick any mini-project from the
-                    floating dock above—or click Byte to say hello!
+                    floating dock above-or click Byte to say hello!
                 </p>
             </div>
 
