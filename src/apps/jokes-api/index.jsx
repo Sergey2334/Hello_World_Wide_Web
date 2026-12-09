@@ -1,0 +1,1 @@
+export { JokesAPI as default } from './JokesAPI';

@@ -1,0 +1,1 @@
+export { SpringBootTest as default } from './SpringBootTest.jsx';

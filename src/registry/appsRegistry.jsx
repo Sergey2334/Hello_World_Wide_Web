@@ -1,5 +1,5 @@
 import { lazy } from 'react';
-import { Home, CheckSquare, Zap, Sparkles, TicTacToe } from 'lucide-react';
+import { Home, CheckSquare, Zap, Sparkles, TicTacToe , Leaf , Smile} from 'lucide-react';
 
 export const APPS_REGISTRY = [
     {
@@ -25,6 +25,18 @@ export const APPS_REGISTRY = [
         title:'Tic Tac Toe',
         icon: TicTacToe,
         component: lazy(() => import('../apps/tic-tac-toe/index.jsx')),
+    },
+    {
+        id: 'springboot-tests',
+        title: 'SpringBoot Tests',
+        icon: Leaf,
+        component: lazy(() => import('../apps/springboot-tests/index.jsx')),
+    },
+    {
+        id: 'jokes-api',
+        title: 'Jokes API',
+        icon: Smile,
+        component: lazy(() => import('../apps/jokes-api/index.jsx')),
     },
     {
         id: 'vite-default',
