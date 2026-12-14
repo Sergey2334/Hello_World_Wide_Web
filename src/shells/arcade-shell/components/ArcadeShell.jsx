@@ -4,6 +4,7 @@ import { ByteCornerOverlay } from './ByteCornerOverlay.jsx';
 export function ArcadeShell({ apps, activeAppId, onSelectApp, theme, onToggleTheme, children }) {
     return (
         <div
+            className="arcade-shell"
             style={{
                 width: '100%',
                 flex: 1,
@@ -22,6 +23,7 @@ export function ArcadeShell({ apps, activeAppId, onSelectApp, theme, onToggleThe
             />
 
             <main
+                className="arcade-shell-main"
                 style={{
                     width: '100%',
                     flex: 1,

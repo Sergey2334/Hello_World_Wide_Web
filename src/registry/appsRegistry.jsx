@@ -1,5 +1,6 @@
-import { lazy } from 'react';
-import { Home, CheckSquare, Zap, Sparkles, TicTacToe , Leaf , Smile} from 'lucide-react';
+import {lazy} from 'react';
+import {Home, CheckSquare, Zap, Sparkles, TicTacToe, Leaf, Smile} from 'lucide-react';
+import { CustomConnectFourIcon } from "../shared/ui/CustomConnectFourIcon.jsx"
 
 export const APPS_REGISTRY = [
     {
@@ -21,10 +22,16 @@ export const APPS_REGISTRY = [
         component: lazy(() => import('../apps/reflex-lab/index.jsx')),
     },
     {
-        id:'tic-tac-toe',
-        title:'Tic Tac Toe',
+        id: 'tic-tac-toe',
+        title: 'Tic Tac Toe',
         icon: TicTacToe,
         component: lazy(() => import('../apps/tic-tac-toe/index.jsx')),
+    },
+    {
+        id: 'connect-four',
+        title: 'Connect Four',
+        icon: CustomConnectFourIcon,
+        component: lazy(() => import('../apps/connect-four/index.jsx')),
     },
     {
         id: 'springboot-tests',

@@ -1,18 +1,16 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
+import { ThemeManager } from '../services/ThemeManager.js';
 
 export function useTheme() {
-    const [theme, setTheme] = useState(() => {
-        return localStorage.getItem('superapp-theme') || 'dark';
-    });
+    const [theme, setTheme] = useState(() => ThemeManager.getInitialTheme());
 
     useEffect(() => {
-        document.documentElement.setAttribute('data-theme', theme);
-        localStorage.setItem('superapp-theme', theme);
+        ThemeManager.apply(theme);
     }, [theme]);
 
-    const toggleTheme = () => {
-        setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
-    };
+    const toggleTheme = useCallback(() => {
+        setTheme((prev) => ThemeManager.getNextTheme(prev));
+    }, []);
 
     return { theme, toggleTheme };
 }

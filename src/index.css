@@ -17,6 +17,7 @@
   --accent: #aa3bff;
   --accent-bright: #c084fc;
   --accent-bg: rgba(192, 132, 252, 0.14);
+  --accent-gradient: linear-gradient(135deg, rgba(170, 59, 255, 0.18), rgba(99, 102, 241, 0.18));
   --accent-border: rgba(192, 132, 252, 0.45);
   --accent-glow: 0 0 26px rgba(170, 59, 255, 0.3);
 
@@ -25,7 +26,6 @@
   --danger-bg: rgba(239, 68, 68, 0.14);
   --danger-border: rgba(248, 113, 113, 0.45);
   --danger-glow: 0 0 22px rgba(239, 68, 68, 0.28);
-
 
   --dot-color: rgba(255, 255, 255, 0.065);
   --orb-1: rgba(170, 59, 255, 0.18);
@@ -67,7 +67,8 @@
   --accent-bright: #7e22ce;
   --accent-cyan: #0284c7;
   --accent-gold: #eab308;
-  --accent-bg: linear-gradient(135deg, rgba(65, 209, 255, 0.22), rgba(189, 52, 254, 0.22));
+  --accent-bg: rgba(124, 58, 237, 0.14);
+  --accent-gradient: linear-gradient(135deg, rgba(65, 209, 255, 0.22), rgba(189, 52, 254, 0.22));
   --accent-border: rgba(124, 58, 237, 0.5);
   --accent-glow: 0 8px 25px rgba(124, 58, 237, 0.28);
 
@@ -76,7 +77,6 @@
   --danger-bg: rgba(220, 38, 38, 0.12);
   --danger-border: rgba(220, 38, 38, 0.42);
   --danger-glow: 0 6px 20px rgba(220, 38, 38, 0.22);
-
 
   /* Vivid Vite Aurora Orbs (Cyan + Purple + Warm Gold) */
   --dot-color: rgba(30, 27, 75, 0.14);
@@ -181,7 +181,7 @@ code {
   padding: 10px 20px;
   border-radius: 10px;
   border: 1.5px solid var(--accent-border);
-  background: var(--accent-bg);
+  background: var(--accent-gradient);
   color: var(--accent-bright);
   font-weight: 600;
   font-size: 14px;
@@ -295,6 +295,7 @@ code {
 
 /* =========================================
    5. RESPONSIVE MOBILE ADAPTATIONS (< 640px)
+   Scoped strictly to ArcadeShell (.arcade-shell)
    ========================================= */
 @media (max-width: 640px) {
   #root {
@@ -311,14 +312,14 @@ code {
     font-size: 1.2rem;
   }
 
-  /* Tighten main card padding so content gets maximum width */
-  main {
+  /* Tighten main card padding on ArcadeShell only */
+  .arcade-shell-main {
     padding: 16px 14px !important;
     border-radius: var(--radius-md) !important;
   }
 
   /* 2-Row Wrap Layout for TopSwitcherBar on Mobile */
-  header nav {
+  .arcade-shell > header nav {
     width: 100%;
     flex-wrap: wrap !important;
     justify-content: space-between !important;
@@ -329,12 +330,12 @@ code {
   }
 
   /* Hide the desktop vertical divider on mobile */
-  header nav > div:first-of-type {
+  .arcade-shell > header nav > div:first-of-type {
     display: none !important;
   }
 
   /* Pin Theme Toggle to the top-right row */
-  header nav > div:last-of-type {
+  .arcade-shell > header nav > div:last-of-type {
     order: -1;
     width: 100%;
     flex-direction: row !important;
@@ -344,7 +345,7 @@ code {
   }
 
   /* Make App Tiles form a clean, equal-width wrapping grid */
-  header nav > button {
+  .arcade-shell > header nav > button {
     flex: 1 1 calc(33.33% - 8px); /* 3 tabs per row on mobile! */
     min-width: 84px !important;
     padding: 10px 8px !important;
